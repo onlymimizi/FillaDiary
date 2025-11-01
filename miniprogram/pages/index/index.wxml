@@ -1,0 +1,152 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部用户信息 -->
+  <view class="header">
+    <view class="user-section" wx:if="{{userInfo}}">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="user-name">{{userInfo.nickname}}</text>
+        <text class="user-greeting">今天，您联系父母了吗？</text>
+      </view>
+    </view>
+    <view class="date-section">
+      <text class="current-date">{{currentDate}}</text>
+    </view>
+  </view>
+
+  <!-- 孝心指数卡片 -->
+  <view class="score-card" bindtap="viewStats">
+    <view class="score-header">
+      <text class="score-title">我的孝心指数</text>
+      <text class="score-unit">分</text>
+    </view>
+    <view class="score-content">
+      <text class="score-number">{{filialScore}}</text>
+      <view class="score-trend">
+        <text class="trend-text">本月已获得 {{monthlyStats.totalScore}} 分</text>
+      </view>
+    </view>
+    <view class="score-chart">
+      <!-- 这里可以添加迷你图表 -->
+      <view class="mini-chart">
+        <view class="chart-bar" style="height: {{(monthlyStats.totalScore / 100) * 60}}rpx;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日状态 -->
+  <view class="today-status">
+    <view class="status-header">
+      <text class="status-title">今日状态</text>
+      <view class="status-indicator {{todayStatus.hasContacted ? 'active' : ''}}">
+        <view class="indicator-dot"></view>
+        <text class="indicator-text">{{todayStatus.hasContacted ? '已联系' : '待联系'}}</text>
+      </view>
+    </view>
+    <view class="status-content" wx:if="{{todayStatus.hasContacted}}">
+      <view class="contact-info">
+        <text class="contact-type">{{todayStatus.contactType === 'phone' ? '📞 电话' : todayStatus.contactType === 'video' ? '📹 视频' : '🏠 探访'}}</text>
+        <text class="contact-time">{{todayStatus.contactTime}}</text>
+      </view>
+    </view>
+    <view class="status-content" wx:else>
+      <text class="status-tip">还没有今天的记录，快去联系父母吧！</text>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="action-title">快速记录</view>
+    <view class="action-buttons">
+      <button class="action-btn phone-btn" bindtap="quickRecordPhone">
+        <view class="btn-icon">📞</view>
+        <text class="btn-text">通话记录</text>
+      </button>
+      <button class="action-btn video-btn" bindtap="quickRecordVideo">
+        <view class="btn-icon">📹</view>
+        <text class="btn-text">视频记录</text>
+      </button>
+      <button class="action-btn visit-btn" bindtap="quickRecordVisit">
+        <view class="btn-icon">🏠</view>
+        <text class="btn-text">探访记录</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 本月统计 -->
+  <view class="monthly-stats">
+    <view class="stats-header">
+      <text class="stats-title">本月统计</text>
+      <text class="stats-period">{{currentMonth}}</text>
+    </view>
+    <view class="stats-content">
+      <view class="stat-item">
+        <text class="stat-number">{{monthlyStats.callCount}}</text>
+        <text class="stat-label">通话次数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-number">{{monthlyStats.visitCount}}</text>
+        <text class="stat-label">探访次数</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-number">{{monthlyStats.totalScore}}</text>
+        <text class="stat-label">获得分数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近活动 -->
+  <view class="recent-activities" wx:if="{{recentActivities.length > 0}}">
+    <view class="activities-header">
+      <text class="activities-title">最近活动</text>
+      <text class="view-more" bindtap="viewDiaries">查看更多</text>
+    </view>
+    <view class="activities-list">
+      <view class="activity-item" wx:for="{{recentActivities}}" wx:key="id" bindtap="viewDiaryDetail" data-id="{{item.id}}">
+        <view class="activity-icon">
+          <text>{{item.type === 'phone' ? '📞' : item.type === 'video' ? '📹' : '🏠'}}</text>
+        </view>
+        <view class="activity-info">
+          <text class="activity-desc">{{item.description}}</text>
+          <text class="activity-time">{{item.timeAgo}}</text>
+        </view>
+        <view class="activity-score">
+          <text class="score-text">+{{item.score}}分</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 勋章展示 -->
+  <view class="medals-section" wx:if="{{medals.length > 0}}">
+    <view class="medals-header">
+      <text class="medals-title">我的勋章</text>
+      <text class="view-more" bindtap="viewMedals">查看全部</text>
+    </view>
+    <view class="medals-list">
+      <view class="medal-item" wx:for="{{medals}}" wx:key="id" bindtap="viewMedalDetail" data-id="{{item.id}}">
+        <image class="medal-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="medal-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 激励文案 -->
+  <view class="motivation-section">
+    <text class="motivation-text">{{motivationText}}</text>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-actions">
+    <button class="action-button share-btn" bindtap="shareScore">
+      <view class="btn-icon">📤</view>
+      <text class="btn-text">分享孝心</text>
+    </button>
+    <button class="action-button reminder-btn" bindtap="setReminder">
+      <view class="btn-icon">⏰</view>
+      <text class="btn-text">设置提醒</text>
+    </button>
+  </view>
+</view>

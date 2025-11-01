@@ -1,0 +1,542 @@
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+  padding-bottom: 120rpx;
+}
+
+/* 头部样式 */
+.header {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  padding: 40rpx 30rpx 60rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.2);
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  margin-right: 20rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8rpx;
+}
+
+.user-greeting {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.date-section {
+  text-align: center;
+}
+
+.current-date {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 300;
+}
+
+/* 孝心指数卡片 */
+.score-card {
+  background: white;
+  margin: -30rpx 30rpx 30rpx;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 82, 82, 0.1) 100%);
+  border-radius: 0 24rpx 0 60rpx;
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.score-title {
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.score-unit {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.score-content {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 30rpx;
+}
+
+.score-number {
+  font-size: 80rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+  line-height: 1;
+  margin-right: 20rpx;
+}
+
+.score-trend {
+  flex: 1;
+}
+
+.trend-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.score-chart {
+  display: flex;
+  justify-content: center;
+}
+
+.mini-chart {
+  width: 200rpx;
+  height: 60rpx;
+  background: #f8f9fa;
+  border-radius: 30rpx;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 20rpx;
+}
+
+.chart-bar {
+  width: 40rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  border-radius: 20rpx 20rpx 0 0;
+  transition: height 0.3s ease;
+}
+
+/* 今日状态 */
+.today-status {
+  background: white;
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.status-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  background: #f8f9fa;
+}
+
+.status-indicator.active {
+  background: #d4edda;
+}
+
+.indicator-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #dc3545;
+  margin-right: 8rpx;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.active .indicator-dot {
+  background: #28a745;
+  animation: none;
+}
+
+.indicator-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.status-indicator.active .indicator-text {
+  color: #155724;
+}
+
+.status-content {
+  text-align: center;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.contact-type {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.contact-time {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.status-tip {
+  font-size: 26rpx;
+  color: #999;
+  font-style: italic;
+}
+
+/* 快速操作 */
+.quick-actions {
+  margin: 0 30rpx 30rpx;
+}
+
+.action-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 140rpx;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.phone-btn {
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+}
+
+.video-btn {
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.visit-btn {
+  background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.btn-icon {
+  font-size: 40rpx;
+  margin-bottom: 12rpx;
+}
+
+.btn-text {
+  font-size: 26rpx;
+  color: white;
+  font-weight: 500;
+}
+
+/* 本月统计 */
+.monthly-stats {
+  background: white;
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.stats-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.stats-period {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.stats-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+}
+
+.stat-number {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #e9ecef;
+}
+
+/* 最近活动 */
+.recent-activities {
+  background: white;
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.activities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.activities-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.view-more {
+  font-size: 24rpx;
+  color: #ff6b6b;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 107, 107, 0.3);
+  text-underline-offset: 4rpx;
+}
+
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  transition: background 0.3s ease;
+}
+
+.activity-item:active {
+  background: #e9ecef;
+}
+
+.activity-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  font-size: 28rpx;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.activity-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.activity-score {
+  text-align: center;
+}
+
+.score-text {
+  font-size: 24rpx;
+  color: #28a745;
+  font-weight: 600;
+}
+
+/* 勋章展示 */
+.medals-section {
+  background: white;
+  margin: 0 30rpx 30rpx;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.medals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.medals-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.medals-list {
+  display: flex;
+  gap: 30rpx;
+  overflow-x: auto;
+  padding: 10rpx 0;
+}
+
+.medal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100rpx;
+}
+
+.medal-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 8rpx;
+}
+
+.medal-name {
+  font-size: 22rpx;
+  color: #666;
+  text-align: center;
+}
+
+/* 激励文案 */
+.motivation-section {
+  margin: 0 30rpx 30rpx;
+  text-align: center;
+}
+
+.motivation-text {
+  font-size: 28rpx;
+  color: #666;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* 底部操作栏 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 20rpx 30rpx;
+  border-top: 2rpx solid #f8f9fa;
+  display: flex;
+  gap: 20rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.action-button {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: 28rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  color: white;
+}
+
+.reminder-btn {
+  background: #f8f9fa;
+  color: #333;
+}
+
+.action-button .btn-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+/* 动画 */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}

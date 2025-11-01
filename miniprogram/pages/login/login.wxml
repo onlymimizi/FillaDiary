@@ -1,0 +1,82 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <view class="title">孝心日志</view>
+    <view class="subtitle">记录与父母的温馨时光</view>
+  </view>
+
+  <view class="main">
+    <view class="welcome-card">
+      <view class="welcome-text">
+        <text class="welcome-title">欢迎使用孝心日志</text>
+        <text class="welcome-desc">记录每一次通话与探访，培养持久的孝心习惯</text>
+      </view>
+
+      <!-- 用户信息展示 -->
+      <view class="user-info" wx:if="{{hasUserInfo}}">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <text class="nickname">{{userInfo.nickName}}</text>
+      </view>
+
+      <!-- 登录按钮 -->
+      <view class="login-section">
+        <!-- 如果没有用户信息，先获取用户信息 -->
+        <button wx:if="{{!hasUserInfo && canIUse}}"
+                class="auth-btn"
+                open-type="getUserInfo"
+                bindgetuserinfo="getUserInfo">
+          <image class="btn-icon" src="/images/wechat-icon.png"></image>
+          获取用户信息
+        </button>
+
+        <!-- 兼容旧版本 -->
+        <button wx:elif="{{!hasUserInfo && !canIUse}}"
+                class="auth-btn"
+                bindtap="getUserInfo">
+          <image class="btn-icon" src="/images/wechat-icon.png"></image>
+          获取用户信息
+        </button>
+
+        <!-- 微信登录按钮 -->
+        <button wx:if="{{hasUserInfo}}"
+                class="login-btn {{loading ? 'loading' : ''}}"
+                bindtap="handleWechatLogin"
+                disabled="{{loading}}">
+          <image wx:if="{{!loading}}" class="btn-icon" src="/images/wechat-icon.png"></image>
+          <view wx:if="{{loading}}" class="loading-icon">
+            <view class="loading-spinner"></view>
+          </view>
+          {{loading ? '登录中...' : '微信授权登录'}}
+        </button>
+      </view>
+    </view>
+
+    <!-- 功能介绍 -->
+    <view class="features">
+      <view class="feature-item">
+        <view class="feature-icon">📞</view>
+        <text class="feature-text">记录通话时长</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🏠</view>
+        <text class="feature-text">记录探访时刻</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">📊</view>
+        <text class="feature-text">生成孝心指数</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🏆</view>
+        <text class="feature-text">勋章激励系统</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部链接 -->
+  <view class="footer">
+    <text class="link" bindtap="showUserAgreement">用户协议</text>
+    <text class="separator">|</text>
+    <text class="link" bindtap="showPrivacyPolicy">隐私政策</text>
+  </view>
+</view>
